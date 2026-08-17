@@ -1,0 +1,2 @@
+# Files uploaded at runtime. uploaded.php creates this folder if it is missing.
+uploads/
