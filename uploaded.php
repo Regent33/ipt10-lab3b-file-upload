@@ -62,6 +62,9 @@ $audio_file = upload_file('audio_file', ['mp3']);
 
 // Handle Image File
 $image_file = upload_file('image_file', ['jpg', 'jpeg', 'png', 'gif', 'webp']);
+
+// Handle Video File
+$video_file = upload_file('video_file', ['mp4']);
 ?>
 <html>
 <head>
@@ -123,6 +126,20 @@ $image_file = upload_file('image_file', ['jpg', 'jpeg', 'png', 'gif', 'webp']);
                     <img src="<?php echo $relative_path . rawurlencode($image_file); ?>"
                          alt="<?php echo htmlspecialchars($image_file); ?>" />
                 </figure>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($video_file): ?>
+        <div class="card mb-5">
+            <div class="card-content">
+                <h3 class="title is-5">Video File</h3>
+                <p class="is-size-7 has-text-grey mb-3"><?php echo htmlspecialchars($video_file); ?></p>
+                <!-- Reference: https://www.w3schools.com/html/html5_video.asp -->
+                <video controls style="width: 100%;">
+                    <source src="<?php echo $relative_path . rawurlencode($video_file); ?>" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </div>
         <?php endif; ?>
