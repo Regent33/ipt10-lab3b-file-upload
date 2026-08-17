@@ -56,6 +56,9 @@ $text_file = upload_file('text_file', ['txt']);
 
 // Handle PDF File
 $pdf_file = upload_file('pdf_file', ['pdf']);
+
+// Handle Audio File
+$audio_file = upload_file('audio_file', ['mp3']);
 ?>
 <html>
 <head>
@@ -90,6 +93,20 @@ $pdf_file = upload_file('pdf_file', ['pdf']);
                 <!-- Reference: https://www.w3docs.com/snippets/html/how-to-embed-pdf-in-html.html -->
                 <embed src="<?php echo $relative_path . rawurlencode($pdf_file); ?>"
                        type="application/pdf" width="100%" height="600px" />
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($audio_file): ?>
+        <div class="card mb-5">
+            <div class="card-content">
+                <h3 class="title is-5">Audio File</h3>
+                <p class="is-size-7 has-text-grey mb-3"><?php echo htmlspecialchars($audio_file); ?></p>
+                <!-- Reference: https://www.w3schools.com/html/html5_audio.asp -->
+                <audio controls style="width: 100%;">
+                    <source src="<?php echo $relative_path . rawurlencode($audio_file); ?>" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
             </div>
         </div>
         <?php endif; ?>
