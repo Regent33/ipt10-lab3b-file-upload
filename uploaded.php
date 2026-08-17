@@ -53,6 +53,9 @@ foreach ($_FILES as $file) {
 
 // Handle Text File
 $text_file = upload_file('text_file', ['txt']);
+
+// Handle Image File
+$image_file = upload_file('image_file', ['jpg', 'jpeg', 'png', 'gif', 'webp']);
 ?>
 <html>
 <head>
@@ -75,6 +78,19 @@ $text_file = upload_file('text_file', ['txt']);
                 <textarea class="textarea" rows="15" readonly><?php
                     echo htmlspecialchars(file_get_contents($upload_directory . $text_file));
                 ?></textarea>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($image_file): ?>
+        <div class="card mb-5">
+            <div class="card-content">
+                <h3 class="title is-5">Image File</h3>
+                <p class="is-size-7 has-text-grey mb-3"><?php echo htmlspecialchars($image_file); ?></p>
+                <figure class="image">
+                    <img src="<?php echo $relative_path . rawurlencode($image_file); ?>"
+                         alt="<?php echo htmlspecialchars($image_file); ?>" />
+                </figure>
             </div>
         </div>
         <?php endif; ?>
