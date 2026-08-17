@@ -63,6 +63,21 @@
                 </div>
             </div>
 
+            <div class="card mb-4">
+                <div class="card-content">
+                    <h3 class="title is-5">Image File</h3>
+                    <div class="file has-name is-fullwidth">
+                        <label class="file-label">
+                            <input class="file-input" type="file" name="image_file" accept="image/*" />
+                            <span class="file-cta">
+                                <span class="file-label">Choose an image file...</span>
+                            </span>
+                            <span class="file-name">No file selected</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
             <button type="submit" class="button is-link is-medium">Upload</button>
         </form>
     </div>

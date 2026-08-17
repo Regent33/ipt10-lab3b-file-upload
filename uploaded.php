@@ -59,6 +59,9 @@ $pdf_file = upload_file('pdf_file', ['pdf']);
 
 // Handle Audio File
 $audio_file = upload_file('audio_file', ['mp3']);
+
+// Handle Image File
+$image_file = upload_file('image_file', ['jpg', 'jpeg', 'png', 'gif', 'webp']);
 ?>
 <html>
 <head>
@@ -107,6 +110,19 @@ $audio_file = upload_file('audio_file', ['mp3']);
                     <source src="<?php echo $relative_path . rawurlencode($audio_file); ?>" type="audio/mpeg">
                     Your browser does not support the audio element.
                 </audio>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($image_file): ?>
+        <div class="card mb-5">
+            <div class="card-content">
+                <h3 class="title is-5">Image File</h3>
+                <p class="is-size-7 has-text-grey mb-3"><?php echo htmlspecialchars($image_file); ?></p>
+                <figure class="image">
+                    <img src="<?php echo $relative_path . rawurlencode($image_file); ?>"
+                         alt="<?php echo htmlspecialchars($image_file); ?>" />
+                </figure>
             </div>
         </div>
         <?php endif; ?>
