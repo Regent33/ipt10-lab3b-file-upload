@@ -53,6 +53,9 @@ foreach ($_FILES as $file) {
 
 // Handle Text File
 $text_file = upload_file('text_file', ['txt']);
+
+// Handle PDF File
+$pdf_file = upload_file('pdf_file', ['pdf']);
 ?>
 <html>
 <head>
@@ -75,6 +78,18 @@ $text_file = upload_file('text_file', ['txt']);
                 <textarea class="textarea" rows="15" readonly><?php
                     echo htmlspecialchars(file_get_contents($upload_directory . $text_file));
                 ?></textarea>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($pdf_file): ?>
+        <div class="card mb-5">
+            <div class="card-content">
+                <h3 class="title is-5">PDF File</h3>
+                <p class="is-size-7 has-text-grey mb-3"><?php echo htmlspecialchars($pdf_file); ?></p>
+                <!-- Reference: https://www.w3docs.com/snippets/html/how-to-embed-pdf-in-html.html -->
+                <embed src="<?php echo $relative_path . rawurlencode($pdf_file); ?>"
+                       type="application/pdf" width="100%" height="600px" />
             </div>
         </div>
         <?php endif; ?>
