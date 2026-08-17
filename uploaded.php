@@ -53,6 +53,9 @@ foreach ($_FILES as $file) {
 
 // Handle Text File
 $text_file = upload_file('text_file', ['txt']);
+
+// Handle Video File
+$video_file = upload_file('video_file', ['mp4']);
 ?>
 <html>
 <head>
@@ -75,6 +78,20 @@ $text_file = upload_file('text_file', ['txt']);
                 <textarea class="textarea" rows="15" readonly><?php
                     echo htmlspecialchars(file_get_contents($upload_directory . $text_file));
                 ?></textarea>
+            </div>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($video_file): ?>
+        <div class="card mb-5">
+            <div class="card-content">
+                <h3 class="title is-5">Video File</h3>
+                <p class="is-size-7 has-text-grey mb-3"><?php echo htmlspecialchars($video_file); ?></p>
+                <!-- Reference: https://www.w3schools.com/html/html5_video.asp -->
+                <video controls style="width: 100%;">
+                    <source src="<?php echo $relative_path . rawurlencode($video_file); ?>" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </div>
         <?php endif; ?>
